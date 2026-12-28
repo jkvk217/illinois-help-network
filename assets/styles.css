@@ -2358,13 +2358,28 @@ html[data-theme="dark"] .micro-pin span { background: #2a6e4f; color: #fff; }
 .micro-dist {
   display: block;
   margin-top: .1rem;
-  font-size: .72rem;
-  font-weight: 600;
-  color: var(--green);
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--green-2);
+  font-variant-numeric: tabular-nums;
 }
-html[data-theme="dark"] .micro-dist { color: #8fd9b0; }
 .micro-list-empty {
   padding: .9rem .8rem;
   font-size: .8rem;
   color: var(--muted);
+}
+
+.micro-near-btn { min-height: 44px; }
+.micro-geo {
+  justify-content: flex-start;
+  text-align: left;
+  padding: .6rem 1.15rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+.micro-dialog.has-geo .micro-map-frame { height: min(52vh, 440px); }
+.micro-dialog.has-geo .micro-list { max-height: min(52vh, 440px); }
+@media (max-width: 760px) {
+  .micro-dialog.has-geo .micro-map-frame { height: 30vh; min-height: 180px; }
+  .micro-dialog.has-geo .micro-list { max-height: 20vh; }
 }

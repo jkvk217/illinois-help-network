@@ -248,10 +248,16 @@
       <form class="micro-search" id="micro-search-form" role="search" novalidate>
         <div class="micro-search-field">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
-          <input id="micro-search-input" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Type your address" aria-label="Search by address or name" />
+          <input id="micro-search-input" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Search a pantry, street or neighborhood…" aria-label="Search micro-pantries by pantry, street, or neighborhood" />
         </div>
+        <button type="button" class="tool-btn micro-near-btn" id="micro-near-btn" aria-pressed="false">Near me</button>
         <button type="submit" class="btn btn-primary micro-search-btn" id="micro-search-btn">Search</button>
       </form>
+      <div class="geo-bar micro-geo" id="micro-geo" role="region" aria-live="polite" hidden>
+        <span id="micro-geo-text">Show how far each micro-pantry is from you?</span>
+        <button type="button" class="primary" id="micro-geo-allow" data-i18n="geo.allow">Show distances</button>
+        <button type="button" id="micro-geo-dismiss" data-i18n="geo.dismiss">Not now</button>
+      </div>
       <div class="micro-map-body">
         <div class="map-frame micro-map-frame" id="micro-map-frame"></div>
         <ol class="micro-list" id="micro-map-list" aria-label="All micro-pantries"></ol>
