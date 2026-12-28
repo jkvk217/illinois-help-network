@@ -6,11 +6,13 @@
  * need buttons) at that city's pages. The food, resources and city pages read
  * the same key, so the chosen city stays in place as you move through the site.
  *
- * On a first visit, with no city chosen yet, the home page asks to use the
- * reader's location. If allowed, it finds the city closest to them from
- * data/il-cities-geo.json, remembers that city and opens its page right away.
- * The same location choice is stored in "217cares.geo", the key the food page
- * and the micro-pantry map use, so the reader is not asked again later.
+ * While the city dropdown still says "Select your city…", the home page asks
+ * to use the reader's location. If allowed, it finds the city closest to them
+ * from data/il-cities-geo.json and picks that city in the dropdown, so the
+ * status line and every home link point at that city's pages. The reader then
+ * opens whatever they choose. The location choice is stored in "217cares.geo",
+ * the key the food page and the micro-pantry map use, so later pages do not
+ * ask again.
  */
 (function () {
   "use strict";
@@ -45,7 +47,7 @@
   var es = lang === "es";
   var T = {
     en: {
-      ask: "Use your location to open the page for the city closest to you?",
+      ask: "Use your location to pick the city closest to you?",
       allow: "Use my location",
       dismiss: "Not now",
       locating: "Finding the city closest to you\u2026",
@@ -55,7 +57,7 @@
       geoFail: "Couldn't load the city list. Check your connection and try again."
     },
     es: {
-      ask: "\u00bfUsar tu ubicaci\u00f3n para abrir la p\u00e1gina de la ciudad m\u00e1s cercana a ti?",
+      ask: "\u00bfUsar tu ubicaci\u00f3n para elegir la ciudad m\u00e1s cercana a ti?",
       allow: "Usar mi ubicaci\u00f3n",
       dismiss: "Ahora no",
       locating: "Buscando la ciudad m\u00e1s cercana a ti\u2026",
@@ -116,23 +118,18 @@
     return best;
   }
 
-  function pageForCity(city) {
-    if (city.name === SPRINGFIELD) return es ? "/food?lang=es" : "/food";
-    return (es ? "/es/pantries/" : "/pantries/") + (city.slug || citySlug(city.name));
-  }
-
-  /* Ask once for location, then open the page for the closest city. */
+  /* Ask once for location, then pick the closest city in the dropdown. */
   function initGeoPrompt() {
     var bar = document.getElementById("home-geo");
     if (!bar) return;
     var text = document.getElementById("home-geo-text");
     var allow = document.getElementById("home-geo-allow");
     var dismiss = document.getElementById("home-geo-dismiss");
-    if (!text || !allow || !dismiss) return;
-    /* A chosen city is already in place: leave the navigation as it is. */
+    var select = document.getElementById("city-select");
+    if (!text || !allow || !dismiss || !select) return;
+    /* Only ask while the city dropdown still says "Select your city\u2026". */
     if (readStoredCity()) return;
-    var pref = readGeoPref();
-    if (pref === "dismissed") return;
+    if (readGeoPref() === "dismissed") return;
 
     function show(msg) { text.textContent = msg; }
 
@@ -172,31 +169,35 @@
       }, { enableHighAccuracy: false, timeout: 9000, maximumAge: 300000 });
     }
 
-    function openClosest(lat, lng, onFail) {
-      nearestFrom(lat, lng).then(function (city) {
-        if (!city) { onFail(); return; }
-        saveGeoPref("granted");
-        saveCity(city.name);
-        window.location.href = pageForCity(city);
-      }).catch(onFail);
-    }
-
-    /* Already allowed on this site: no offer strip, no browser prompt. */
-    if (pref === "granted") {
-      if (!navigator.geolocation) return;
-      locate(function (lat, lng) {
-        openClosest(lat, lng, function () { /* stay on the home page */ });
-      }, function () { /* stay quiet */ });
-      return;
+    function pickCity(city) {
+      saveGeoPref("granted");
+      saveCity(city.name);
+      select.value = city.name;
+      bar.hidden = true;
+      /* The select's change handler fills the dropdown, the status line and
+         every home link, so navigation stays the same from here on. */
+      select.dispatchEvent(new Event("change", { bubbles: true }));
     }
 
     function askLocation() {
-      if (!navigator.geolocation) { stop(T.unsupported); return; }
+      if (!navigator.geolocation) {
+        saveGeoPref("dismissed");
+        stop(T.unsupported);
+        return;
+      }
       allow.disabled = true;
       dismiss.disabled = true;
       show(T.locating);
       locate(function (lat, lng) {
-        openClosest(lat, lng, function () {
+        nearestFrom(lat, lng).then(function (city) {
+          if (!city) {
+            allow.disabled = false;
+            dismiss.disabled = false;
+            show(T.geoFail);
+            return;
+          }
+          pickCity(city);
+        }).catch(function () {
           allow.disabled = false;
           dismiss.disabled = false;
           show(T.geoFail);
