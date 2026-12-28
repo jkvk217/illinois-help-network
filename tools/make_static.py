@@ -22,7 +22,7 @@ YT_SVG = (
     '9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>'
 )
 FB_URL = "https://www.facebook.com/IllinoisHelpNetwork"
-YT_URL = "https://www.youtube.com/@217CaresOfficial"
+YT_URL = "https://www.youtube.com/@illinoishelpnetwork"
 DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 

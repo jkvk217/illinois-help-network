@@ -35,7 +35,7 @@ METHOD_MAP = {"in person": "in-person", "in-person": "in-person",
               "phone": "phone", "online": "online"}
 
 FB_URL = "https://www.facebook.com/IllinoisHelpNetwork"
-YT_URL = "https://www.youtube.com/@217CaresOfficial"
+YT_URL = "https://www.youtube.com/@illinoishelpnetwork"
 FB_SVG = (
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1877F2" '
     'd="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 '
