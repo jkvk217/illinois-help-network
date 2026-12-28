@@ -34,7 +34,7 @@ UNIVERSAL_EMERGENCY = {"911", "988", "211", "samhsa", "ndvh"}
 METHOD_MAP = {"in person": "in-person", "in-person": "in-person",
               "phone": "phone", "online": "online"}
 
-FB_URL = "https://www.facebook.com/217CaresOfficial"
+FB_URL = "https://www.facebook.com/IllinoisHelpNetwork"
 YT_URL = "https://www.youtube.com/@217CaresOfficial"
 FB_SVG = (
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1877F2" '

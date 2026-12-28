@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "data", "il_pantries.json")
 SITE = "https://illinoishelpnetwork.freebuff.site/"
 
-FB_URL = "https://www.facebook.com/217CaresOfficial"
+FB_URL = "https://www.facebook.com/IllinoisHelpNetwork"
 YT_URL = "https://www.youtube.com/@217CaresOfficial"
 FB_SVG = (
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1877F2" '
