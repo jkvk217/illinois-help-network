@@ -1,0 +1,444 @@
+{
+  "source": "Springfield Families Helping Families",
+  "updated": "2026-10-19",
+  "updatedNearby": "2026-05-01",
+  "items": [
+    {
+      "id": "peace-lutheran",
+      "n": 1,
+      "name": "Peace Lutheran",
+      "address": "2800 W Jefferson St",
+      "city": "Springfield",
+      "lat": 39.816214,
+      "lng": -89.703634
+    },
+    {
+      "id": "st-johns-lutheran",
+      "n": 2,
+      "name": "St. John's Lutheran",
+      "address": "2477 W Washington St",
+      "city": "Springfield",
+      "lat": 39.802287,
+      "lng": -89.698151
+    },
+    {
+      "id": "knox-knolls",
+      "n": 3,
+      "name": "Knox Knolls",
+      "address": "2251 W Monroe St",
+      "city": "Springfield",
+      "lat": 39.796747,
+      "lng": -89.692691
+    },
+    {
+      "id": "owen-marsh-elementary",
+      "n": 4,
+      "name": "Owen Marsh Elementary",
+      "address": "1100 Avon Dr",
+      "city": "Springfield",
+      "lat": 39.789946,
+      "lng": -89.695242
+    },
+    {
+      "id": "grant-middle",
+      "n": 5,
+      "name": "Grant Middle School",
+      "address": "1800 W Monroe St",
+      "city": "Springfield",
+      "lat": 39.798921,
+      "lng": -89.684178
+    },
+    {
+      "id": "st-agnes-school",
+      "n": 6,
+      "name": "St. Agnes School",
+      "address": "251 N Amos Ave",
+      "city": "Springfield",
+      "lat": 39.804455,
+      "lng": -89.679013
+    },
+    {
+      "id": "douglas-ave-umc",
+      "n": 7,
+      "name": "Douglas Ave. United Methodist",
+      "address": "501 S Douglas Ave",
+      "city": "Springfield",
+      "lat": 39.797571,
+      "lng": -89.670984
+    },
+    {
+      "id": "graham-elementary",
+      "n": 8,
+      "name": "Graham Elementary",
+      "address": "900 W Edwards St",
+      "city": "Springfield",
+      "lat": 39.795688,
+      "lng": -89.667018
+    },
+    {
+      "id": "springfield-high",
+      "n": 9,
+      "name": "Springfield High",
+      "address": "101 S Lewis St",
+      "city": "Springfield",
+      "lat": 39.800837,
+      "lng": -89.661107
+    },
+    {
+      "id": "1158-n-2nd",
+      "n": 10,
+      "name": "1158 N 2nd St",
+      "address": "1158 N 2nd St",
+      "city": "Springfield",
+      "lat": 39.815585,
+      "lng": -89.652958
+    },
+    {
+      "id": "fifth-street-renaissance",
+      "n": 11,
+      "name": "Fifth St. Renaissance",
+      "address": "1315 N 5th St",
+      "city": "Springfield",
+      "lat": 39.817771,
+      "lng": -89.649669
+    },
+    {
+      "id": "intricate-minds",
+      "n": 12,
+      "name": "Intricate Minds",
+      "address": "619 N Grand Ave E",
+      "city": "Springfield",
+      "lat": 39.816365,
+      "lng": -89.6458
+    },
+    {
+      "id": "ninth-and-division",
+      "n": 13,
+      "name": "9th & Division",
+      "address": "1125 N 9th St",
+      "city": "Springfield",
+      "lat": 39.814267,
+      "lng": -89.643371
+    },
+    {
+      "id": "mcclernand-elementary",
+      "n": 14,
+      "name": "McClernand Elementary",
+      "address": "801 N 6th St",
+      "city": "Springfield",
+      "lat": 39.8106,
+      "lng": -89.648069
+    },
+    {
+      "id": "old-pillsbury-factory",
+      "n": 15,
+      "name": "Old Pillsbury Factory",
+      "address": "2821 E Phillips St",
+      "city": "Springfield",
+      "lat": 39.8119,
+      "lng": -89.634
+    },
+    {
+      "id": "word-and-spirit",
+      "n": 16,
+      "name": "Word & Spirit Worship Center",
+      "address": "2105 E Reservoir St",
+      "city": "Springfield",
+      "lat": 39.815514,
+      "lng": -89.624816
+    },
+    {
+      "id": "church-living-god",
+      "n": 17,
+      "name": "Church of the Living God",
+      "address": "430 N Milton Ave",
+      "city": "Springfield",
+      "lat": 39.805608,
+      "lng": -89.610736
+    },
+    {
+      "id": "422-s-5th",
+      "n": 18,
+      "name": "422 S 5th St",
+      "address": "422 S 5th St",
+      "city": "Springfield",
+      "lat": 39.797532,
+      "lng": -89.649021
+    },
+    {
+      "id": "first-presbyterian",
+      "n": 19,
+      "name": "First Presbyterian",
+      "address": "321 S 7th St",
+      "city": "Springfield",
+      "lat": 39.798613,
+      "lng": -89.647071
+    },
+    {
+      "id": "boys-girls-club",
+      "n": 20,
+      "name": "Boys & Girls Club",
+      "address": "300 S 15th St",
+      "city": "Springfield",
+      "lat": 39.799115,
+      "lng": -89.634769
+    },
+    {
+      "id": "motherland-gardens",
+      "n": 21,
+      "name": "Motherland Gardens",
+      "address": "815 S 15th St",
+      "city": "Springfield",
+      "lat": 39.793503,
+      "lng": -89.63543
+    },
+    {
+      "id": "second-timothy-baptist",
+      "n": 22,
+      "name": "Second Timothy Baptist",
+      "address": "1122 E Pine St",
+      "city": "Springfield",
+      "lat": 39.785787,
+      "lng": -89.640805
+    },
+    {
+      "id": "iles-elementary",
+      "n": 23,
+      "name": "Iles Elementary",
+      "address": "1700 S 15th St",
+      "city": "Springfield",
+      "lat": 39.783577,
+      "lng": -89.634631
+    },
+    {
+      "id": "lewis-martin-garden",
+      "n": 24,
+      "name": "Lewis Martin Garden",
+      "address": "2175 S 16th St",
+      "city": "Springfield",
+      "lat": 39.777019,
+      "lng": -89.633793
+    },
+    {
+      "id": "harvard-park-baptist",
+      "n": 25,
+      "name": "Harvard Park Baptist",
+      "address": "2401 S 9th St",
+      "city": "Springfield",
+      "lat": 39.772579,
+      "lng": -89.645294
+    },
+    {
+      "id": "hope-presbyterian",
+      "n": 26,
+      "name": "Hope Presbyterian",
+      "address": "2211 Wabash Ave",
+      "city": "Springfield",
+      "lat": 39.764691,
+      "lng": -89.697392
+    },
+    {
+      "id": "jerome-umc",
+      "n": 27,
+      "name": "Jerome United Methodist",
+      "address": "1570 Reed Ave",
+      "city": "Springfield",
+      "lat": 39.76715,
+      "lng": -89.680254
+    },
+    {
+      "id": "pjp-autos",
+      "n": 28,
+      "name": "PJP Autos",
+      "address": "3100 S Douglas Ave",
+      "city": "Springfield",
+      "lat": 39.764204,
+      "lng": -89.671548
+    },
+    {
+      "id": "springfield-psych-center",
+      "n": 29,
+      "name": "Springfield Psych Center",
+      "address": "3416 Liberty Dr",
+      "city": "Springfield",
+      "lat": 39.752302,
+      "lng": -89.71327
+    },
+    {
+      "id": "parkway-christian",
+      "n": 30,
+      "name": "Parkway Christian",
+      "address": "2700 Lindbergh Blvd",
+      "city": "Springfield",
+      "lat": 39.753036,
+      "lng": -89.704317
+    },
+    {
+      "id": "little-flower",
+      "n": 31,
+      "name": "Church of the Little Flower",
+      "address": "800 Adlai Stevenson Dr",
+      "city": "Springfield",
+      "lat": 39.756918,
+      "lng": -89.643963
+    },
+    {
+      "id": "jefferson-middle",
+      "n": 32,
+      "name": "Jefferson Middle School",
+      "address": "3001 S Allis St",
+      "city": "Springfield",
+      "lat": 39.760898,
+      "lng": -89.634578
+    },
+    {
+      "id": "holy-family",
+      "n": 33,
+      "name": "Holy Family CC",
+      "address": "2939 Stanton St",
+      "city": "Springfield",
+      "lat": 39.762001,
+      "lng": -89.625484
+    },
+    {
+      "id": "youth-service-bureau",
+      "n": 34,
+      "name": "Youth Service Bureau",
+      "address": "2901 Normandy Rd",
+      "city": "Springfield",
+      "lat": 39.763753,
+      "lng": -89.620426
+    },
+    {
+      "id": "lee-elementary",
+      "n": 35,
+      "name": "Lee Elementary",
+      "address": "1201 Bunn Ave",
+      "city": "Springfield",
+      "lat": 39.738007,
+      "lng": -89.637898
+    },
+    {
+      "id": "ridgely-elementary",
+      "n": 36,
+      "name": "Ridgely Elementary",
+      "address": "2040 N 8th St",
+      "city": "Springfield",
+      "lat": 39.828664,
+      "lng": -89.643793
+    },
+    {
+      "id": "cotton-hill-umc",
+      "n": 37,
+      "name": "Cotton Hill United Methodist",
+      "address": "5931 N Cotton Hill Rd",
+      "city": "Springfield",
+      "lat": 39.714436,
+      "lng": -89.634548
+    },
+    {
+      "id": "sir-renna-tea",
+      "n": 38,
+      "name": "Sir Renna Tea",
+      "address": "113 N Kickapoo St",
+      "city": "Lincoln",
+      "note": "On porch",
+      "noteEs": "En el porche",
+      "lat": 40.147007,
+      "lng": -89.362462
+    },
+    {
+      "id": "county-market-petersburg",
+      "n": 39,
+      "name": "County Market",
+      "address": "500 E Sangamon St",
+      "city": "Petersburg",
+      "note": "Shelf inside to the right",
+      "noteEs": "Estante adentro a la derecha",
+      "lat": 40.013079,
+      "lng": -89.844605
+    },
+    {
+      "id": "rochester-community-park",
+      "n": 40,
+      "name": "Rochester Community Park",
+      "address": "90 Wild Rose Ln",
+      "city": "Rochester",
+      "note": "Faces Main St.",
+      "noteEs": "Frente a Main St.",
+      "lat": 39.749718,
+      "lng": -89.553285
+    },
+    {
+      "id": "southern-view-village-hall",
+      "n": 41,
+      "name": "Village Hall",
+      "nameEs": "Ayuntamiento",
+      "address": "3410 S 5th St",
+      "city": "Southern View",
+      "lat": 39.752981,
+      "lng": -89.649217
+    },
+    {
+      "id": "chatham-public-library",
+      "n": 42,
+      "name": "Chatham Public Library",
+      "address": "600 E Spruce St",
+      "city": "Chatham",
+      "lat": 39.67183,
+      "lng": -89.697541
+    },
+    {
+      "id": "chatham-vfw-hall",
+      "n": 43,
+      "name": "VFW Hall",
+      "address": "214 W Chestnut St",
+      "city": "Chatham",
+      "note": "In front of the hall",
+      "noteEs": "Frente al salón",
+      "lat": 39.674196,
+      "lng": -89.706205
+    },
+    {
+      "id": "virden-produce-cart",
+      "n": 44,
+      "name": "Produce-sharing cart",
+      "nameEs": "Carrito para compartir productos",
+      "address": "SW corner of town square",
+      "city": "Virden",
+      "lat": 39.5011,
+      "lng": -89.7676
+    },
+    {
+      "id": "virden-first-baptist",
+      "n": 45,
+      "name": "First Baptist Church",
+      "address": "157 W Jackson St",
+      "city": "Virden",
+      "note": "Milk inside on Wednesdays, 5:30-7pm",
+      "noteEs": "Leche adentro los miércoles, 5:30-7 p. m.",
+      "lat": 39.501956,
+      "lng": -89.768895
+    },
+    {
+      "id": "new-berlin-corbett-park",
+      "n": 46,
+      "name": "Corbett Park",
+      "address": "W Elm St & S Cedar St",
+      "city": "New Berlin",
+      "lat": 39.72304,
+      "lng": -89.91358
+    },
+    {
+      "id": "new-berlin-alamo-laundry",
+      "n": 47,
+      "name": "Alamo Laundry",
+      "address": "716 E Illinois St",
+      "city": "New Berlin",
+      "note": "Shelf inside",
+      "noteEs": "Estante adentro",
+      "lat": 39.724826,
+      "lng": -89.90589
+    }
+  ]
+}

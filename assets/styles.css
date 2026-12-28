@@ -2183,3 +2183,129 @@ html[data-theme="dark"] .need-chip:hover { border-color: #4a5f52; }
 @media (prefers-reduced-motion: reduce) {
   .need-chip { transition: none; }
 }
+
+/* ---------- micro-pantry button in the live bar ---------- */
+
+.live-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem .9rem;
+}
+.live-micro-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .5rem 1.05rem;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 600;
+  color: #17553c;
+  background: #fff;
+  border: 1px solid #cfd8cf;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.live-micro-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.live-micro-btn:hover { border-color: #17553c; }
+.live-micro-btn:focus-visible { outline: 2px solid #7fd3a5; outline-offset: 3px; }
+.live-micro-btn:disabled { opacity: .65; cursor: default; }
+
+/* ---------- micro-pantry map ---------- */
+
+.micro-num {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: .74rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.micro-dialog {
+  width: min(1000px, 100% - 2rem);
+  max-width: 1000px;
+}
+.micro-map-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 310px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.micro-map-frame {
+  aspect-ratio: auto;
+  height: min(62vh, 520px);
+  min-height: 300px;
+}
+.micro-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  max-height: min(62vh, 520px);
+  border-left: 1px solid var(--line);
+  background: var(--paper);
+}
+.micro-list-item button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .55rem;
+  align-items: start;
+  width: 100%;
+  padding: .5rem .65rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.micro-list-item button:hover { background: var(--paper-2); }
+.micro-list-item.is-active button { background: var(--mint); }
+.micro-list-item button:focus-visible { outline: 2px solid var(--green-2); outline-offset: -2px; }
+.micro-list-body { min-width: 0; display: block; }
+.micro-list-name { display: block; font-size: .82rem; font-weight: 600; line-height: 1.25; }
+.micro-list-addr { display: block; font-size: .72rem; color: var(--muted); line-height: 1.3; }
+
+.micro-pin span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font: 700 11px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px rgba(23, 85, 60, .25), 0 2px 6px rgba(0, 0, 0, .35);
+}
+
+html[data-theme="dark"] .micro-num,
+html[data-theme="dark"] .micro-pin span { background: #2a6e4f; color: #fff; }
+
+@media (max-width: 760px) {
+  .micro-dialog { width: min(1000px, 100% - 1rem); }
+  .micro-map-body { grid-template-columns: 1fr; }
+  .micro-map-frame { height: 42vh; min-height: 230px; }
+  .micro-list {
+    max-height: 28vh;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}

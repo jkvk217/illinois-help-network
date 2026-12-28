@@ -1,5 +1,5 @@
 /* Illinois Help Network — offline shell for the site */
-var VERSION = "217cares-v126";
+var VERSION = "217cares-v127";
 // The pages link the EmailJS scripts as ?v=<this number>, so a cached page asks
 // for a different URL after each release. BUILD keeps the shell list in step.
 var BUILD = VERSION.replace("217cares-v", "");
@@ -30,7 +30,8 @@ var SHELL = [
   "manifest.webmanifest",
   "data/pantries.json",
   "data/calendar.json",
-  "data/resources.json"
+  "data/resources.json",
+  "data/micro-pantries.json"
 ];
 
 self.addEventListener("install", function (event) {
