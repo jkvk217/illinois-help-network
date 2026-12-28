@@ -238,13 +238,20 @@
     <div class="map-shell">
       <header class="map-head">
         <div>
-          <h2 id="micro-map-title">Micro-pantries</h2>
+          <h2 id="micro-map-title">Micro-Pantries</h2>
           <p class="map-addr" id="micro-map-sub"></p>
         </div>
         <button type="button" class="map-close" id="micro-map-close" aria-label="Close micro-pantry map">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
       </header>
+      <form class="micro-search" id="micro-search-form" role="search" novalidate>
+        <div class="micro-search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+          <input id="micro-search-input" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Type your address" aria-label="Search by address or name" />
+        </div>
+        <button type="submit" class="btn btn-primary micro-search-btn" id="micro-search-btn">Search</button>
+      </form>
       <div class="micro-map-body">
         <div class="map-frame micro-map-frame" id="micro-map-frame"></div>
         <ol class="micro-list" id="micro-map-list" aria-label="All micro-pantries"></ol>

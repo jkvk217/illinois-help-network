@@ -230,7 +230,7 @@
       "map.closedNow": "Closed right now",
       "micro.open": "Find a micro-pantry near you",
       "micro.directions": "Directions ↗",
-      "micro.mapTitle": "Micro-pantries",
+      "micro.mapTitle": "Micro-Pantries",
       "micro.mapSub": "{n} micro-pantries · Springfield and nearby towns",
       "micro.mapNote": "Tap a number or a pin to see the micro-pantry.",
       "micro.mapFail": "The map could not load. The full list is still here.",
@@ -239,10 +239,19 @@
       "micro.you": "You are here",
       "micro.loadError": "The micro-pantry list could not load. Check your connection and try again.",
       "micro.locating": "Finding your location…",
-      "micro.locFound": "Your location is shown as an orange dot.",
-      "micro.locDenied": "Location is off, so your spot is not shown. You can still browse all the micro-pantries.",
-      "micro.locFail": "Couldn't read your location. You can still browse all the micro-pantries.",
-      "micro.locUnsupported": "This browser can't share a location. You can still browse all the micro-pantries.",
+      "micro.locFound": "Your location is shown as an orange dot. The list is sorted by closest to you.",
+      "micro.locDenied": "Location is off, so your spot is not shown. Type your address above to sort the list by closest.",
+      "micro.locFail": "Could not read your location. Type your address above to sort the list by closest.",
+      "micro.locUnsupported": "This browser can't share a location. Type your address above to sort the list by closest.",
+      "micro.searchPlaceholder": "Type your address",
+      "micro.searchLabel": "Search by address or name",
+      "micro.searchBtn": "Search",
+      "micro.searching": "Looking for that address…",
+      "micro.searchFail": "Address search is not working right now. Check your connection and try again.",
+      "micro.sortedAddress": "The list is sorted by closest to your address: {q}.",
+      "micro.textMatches": "Showing {n} micro-pantries that match \"{q}\".",
+      "micro.noMatches": "No micro-pantries match \"{q}\". Try a street address, a pantry name, or a town.",
+      "micro.youAddr": "Your address",
       "card.calendar": "Calendar",
       "card.calendarAria": "Add {name} — {service} to your calendar",
       "card.share": "Share",
@@ -442,10 +451,19 @@
       "micro.you": "Estás aquí",
       "micro.loadError": "No se pudo cargar la lista de microdespensas. Revisa tu conexión e inténtalo de nuevo.",
       "micro.locating": "Buscando tu ubicación…",
-      "micro.locFound": "Tu ubicación aparece como un punto naranja.",
-      "micro.locDenied": "La ubicación está desactivada, así que no se muestra tu punto. Igual puedes ver todas las microdespensas.",
-      "micro.locFail": "No pudimos leer tu ubicación. Igual puedes ver todas las microdespensas.",
-      "micro.locUnsupported": "Este navegador no puede compartir la ubicación. Igual puedes ver todas las microdespensas.",
+      "micro.locFound": "Tu ubicación aparece como un punto naranja. La lista está ordenada de la más cercana a ti.",
+      "micro.locDenied": "La ubicación está desactivada, así que no se muestra tu punto. Escribe tu dirección arriba para ordenar la lista por cercanía.",
+      "micro.locFail": "No pudimos leer tu ubicación. Escribe tu dirección arriba para ordenar la lista por cercanía.",
+      "micro.locUnsupported": "Este navegador no puede compartir la ubicación. Escribe tu dirección arriba para ordenar la lista por cercanía.",
+      "micro.searchPlaceholder": "Escribe tu dirección",
+      "micro.searchLabel": "Buscar por dirección o nombre",
+      "micro.searchBtn": "Buscar",
+      "micro.searching": "Buscando esa dirección…",
+      "micro.searchFail": "La búsqueda de direcciones no funciona ahora. Revisa tu conexión e inténtalo de nuevo.",
+      "micro.sortedAddress": "La lista está ordenada de la más cercana a tu dirección: {q}.",
+      "micro.textMatches": "Mostrando {n} microdespensas que coinciden con \"{q}\".",
+      "micro.noMatches": "Ninguna microdespensa coincide con \"{q}\". Prueba con una dirección, el nombre de una despensa o un pueblo.",
+      "micro.youAddr": "Tu dirección",
       "card.calendar": "Calendario",
       "card.calendarAria": "Agregar {name} — {service} a tu calendario",
       "card.share": "Compartir",
@@ -1096,6 +1114,7 @@
   /* ---------------- micro-pantries ---------------- */
 
   var MICRO_URL = "data/micro-pantries.json";
+  var MICRO_GEOCODE_URL = "https://nominatim.openstreetmap.org/search";
   var micro = null;
   var microLoading = null;
   var microBtn = null;
@@ -1103,10 +1122,16 @@
   var microMap = null;
   var microMarkers = {};
   var microListItems = {};
-  var microUserLayer = null;
+  var microOriginLayer = null;
   var microBoundsAll = null;
+  var microGps = null;
+  var microAddress = null;
+  var microFilter = "";
+  var microQuery = "";
   var microNoteKey = "";
+  var microNoteVars = null;
   var microLastFocus = null;
+  var microSearchSeq = 0;
 
   function microMiles(a, b) {
     var earth = 3958.7613;
@@ -1133,7 +1158,7 @@
   }
 
   function microHasCoords(item) {
-    return typeof item.lat === "number" && typeof item.lng === "number";
+    return item && typeof item.lat === "number" && typeof item.lng === "number";
   }
 
   function microById(id) {
@@ -1142,6 +1167,27 @@
       if (micro.items[i].id === id) return micro.items[i];
     }
     return null;
+  }
+
+  function microOrigin() {
+    return microAddress || microGps;
+  }
+
+  function microDistance(item, origin) {
+    if (!origin || !microHasCoords(item)) return null;
+    return microMiles(origin, item);
+  }
+
+  function microMilesText(miles) {
+    if (miles < 0.1) return "<0.1 mi";
+    if (miles < 10) return miles.toFixed(1) + " mi";
+    return Math.round(miles) + " mi";
+  }
+
+  function microMatches(item, q) {
+    if (!q) return true;
+    var hay = (item.name + " " + (item.nameEs || "") + " " + item.address + " " + item.city).toLowerCase();
+    return hay.indexOf(q) !== -1;
   }
 
   function loadMicro() {
@@ -1166,21 +1212,28 @@
     microDialogEls.sub.textContent = tf("micro.mapSub", { n: total });
     microDialogEls.close.setAttribute("aria-label", t("micro.mapClose"));
     microDialogEls.list.setAttribute("aria-label", t("micro.listLabel"));
+    if (microDialogEls.form) microDialogEls.form.setAttribute("aria-label", t("micro.searchLabel"));
+    if (microDialogEls.input) {
+      microDialogEls.input.placeholder = t("micro.searchPlaceholder");
+      microDialogEls.input.setAttribute("aria-label", t("micro.searchLabel"));
+    }
+    if (microDialogEls.searchBtn) microDialogEls.searchBtn.textContent = t("micro.searchBtn");
   }
 
-  function setMicroNote(key) {
+  function setMicroNote(key, vars) {
     microNoteKey = key || "";
+    microNoteVars = vars || null;
     if (!microDialogEls) return;
     microDialogEls.note.textContent = t("micro.mapNote") +
-      (microNoteKey ? " " + t(microNoteKey) : "");
+      (microNoteKey ? " " + tf(microNoteKey, microNoteVars) : "");
   }
 
   function applyMicroStrings() {
     if (microDialogEls && microDialogEls.dialog && microDialogEls.dialog.open) {
       fillMicroDialogHead();
       renderMicroList();
-      setMicroNote(microNoteKey);
-      if (microLastFocus) highlightMicroItem(microLastFocus);
+      setMicroNote(microNoteKey, microNoteVars);
+      if (microLastFocus && microListItems[microLastFocus]) highlightMicroItem(microLastFocus);
     }
   }
 
@@ -1191,9 +1244,16 @@
     }
     microMarkers = {};
     microListItems = {};
-    microUserLayer = null;
+    microOriginLayer = null;
     microBoundsAll = null;
+    microGps = null;
+    microAddress = null;
+    microFilter = "";
+    microQuery = "";
+    microNoteKey = "";
+    microNoteVars = null;
     microLastFocus = null;
+    microSearchSeq++;
   }
 
   function microPinIcon(item) {
@@ -1241,7 +1301,24 @@
     var host = microDialogEls.list;
     host.innerHTML = "";
     microListItems = {};
-    micro.items.forEach(function (item) {
+    var origin = microOrigin();
+    var q = microFilter;
+    var rows = micro.items.filter(function (item) { return microMatches(item, q); });
+    if (origin) {
+      rows.sort(function (a, b) {
+        var da = microDistance(a, origin);
+        var db = microDistance(b, origin);
+        if (da == null && db == null) return a.n - b.n;
+        if (da == null) return 1;
+        if (db == null) return -1;
+        return da - db || a.n - b.n;
+      });
+    }
+    if (!rows.length) {
+      host.appendChild(el("li", "micro-list-empty", tf("micro.noMatches", { q: microQuery || q })));
+      return;
+    }
+    rows.forEach(function (item) {
       var li = el("li", "micro-list-item");
       var btn = el("button");
       btn.type = "button";
@@ -1249,6 +1326,8 @@
       var body = el("span", "micro-list-body");
       body.appendChild(el("span", "micro-list-name", microName(item)));
       body.appendChild(el("span", "micro-list-addr", microPlace(item)));
+      var miles = microDistance(item, origin);
+      if (miles != null) body.appendChild(el("span", "micro-dist", microMilesText(miles)));
       btn.appendChild(body);
       btn.addEventListener("click", function () { focusMicro(item.id); });
       li.appendChild(btn);
@@ -1265,32 +1344,53 @@
     microDialogEls.frame.appendChild(fallback);
   }
 
-  function showMicroUser(here) {
+  function drawMicroOrigin() {
     if (!microMap) return;
-    if (microUserLayer) {
-      microMap.removeLayer(microUserLayer);
-      microUserLayer = null;
+    if (microOriginLayer) {
+      microMap.removeLayer(microOriginLayer);
+      microOriginLayer = null;
     }
-    var radius = Math.max(40, Math.min(here.accuracy || 80, 600));
-    microUserLayer = L.layerGroup([
-      L.circle([here.lat, here.lng], {
+    var origin = microOrigin();
+    if (!origin) return;
+    if (origin.kind === "address") {
+      microOriginLayer = L.layerGroup([
+        L.circleMarker([origin.lat, origin.lng], {
+          radius: 8, color: "#fff", weight: 2, fillColor: "#17553c", fillOpacity: 1
+        }).bindPopup(escapeHtml(t("micro.youAddr")))
+      ]).addTo(microMap);
+      return;
+    }
+    var radius = Math.max(40, Math.min(origin.accuracy || 80, 600));
+    microOriginLayer = L.layerGroup([
+      L.circle([origin.lat, origin.lng], {
         radius: radius, color: "#a2631a", weight: 1, fillColor: "#a2631a", fillOpacity: .12
       }),
-      L.circleMarker([here.lat, here.lng], {
-        radius: 7, color: "#fff", weight: 2, fillColor: "#a2631a", fillOpacity: 1
+      L.circleMarker([origin.lat, origin.lng], {
+        radius: 7, color: "#fff", weight: 2, fillColor: "#c47a1f", fillOpacity: 1
       }).bindPopup(escapeHtml(t("micro.you")))
     ]).addTo(microMap);
+  }
 
+  function fitMicroOrigin() {
+    if (!microMap) return;
+    var origin = microOrigin();
+    if (!origin) return;
     var bounds = microBoundsAll;
     var center = bounds ? bounds.getCenter() : null;
-    if (center && microMiles(center, here) > 30) {
-      microMap.setView([here.lat, here.lng], 12);
-    } else if (bounds) {
-      var combined = L.latLngBounds(bounds.getSouthWest(), bounds.getNorthEast());
-      combined.extend([here.lat, here.lng]);
-      microMap.fitBounds(combined, { padding: [30, 30], maxZoom: 13 });
+    if (!center || microMiles(center, origin) > 30) {
+      microMap.setView([origin.lat, origin.lng], 12);
+      return;
     }
-    setMicroNote("micro.locFound");
+    var combined = L.latLngBounds(bounds.getSouthWest(), bounds.getNorthEast());
+    combined.extend([origin.lat, origin.lng]);
+    microMap.fitBounds(combined, { padding: [30, 30], maxZoom: 13 });
+  }
+
+  function applyMicroOrigin(refit) {
+    drawMicroOrigin();
+    if (refit) fitMicroOrigin();
+    renderMicroList();
+    if (microLastFocus && microListItems[microLastFocus]) highlightMicroItem(microLastFocus);
   }
 
   function requestMicroLocation() {
@@ -1301,15 +1401,79 @@
     setMicroNote("micro.locating");
     navigator.geolocation.getCurrentPosition(function (pos) {
       if (!microMap || !microDialogEls || !microDialogEls.dialog.open) return;
-      showMicroUser({
+      microGps = {
         lat: pos.coords.latitude,
         lng: pos.coords.longitude,
-        accuracy: pos.coords.accuracy
-      });
+        accuracy: pos.coords.accuracy,
+        kind: "gps"
+      };
+      if (microAddress) return;
+      applyMicroOrigin(true);
+      setMicroNote("micro.locFound");
     }, function (err) {
       if (!microMap || !microDialogEls || !microDialogEls.dialog.open) return;
+      if (microAddress) return;
       setMicroNote(err && err.code === 1 ? "micro.locDenied" : "micro.locFail");
     }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+  }
+
+  function microTextSearch(q) {
+    microAddress = null;
+    microFilter = q.toLowerCase();
+    microQuery = q;
+    var count = 0;
+    if (micro && micro.items) {
+      micro.items.forEach(function (item) {
+        if (microMatches(item, microFilter)) count++;
+      });
+    }
+    applyMicroOrigin(true);
+    setMicroNote(count ? "micro.textMatches" : "micro.noMatches", { n: count, q: q });
+  }
+
+  function runMicroSearch(raw) {
+    if (!microDialogEls) return;
+    var q = (raw || "").replace(/\s+/g, " ").trim();
+    if (!q) {
+      microSearchSeq++;
+      microAddress = null;
+      microFilter = "";
+      microQuery = "";
+      applyMicroOrigin(true);
+      setMicroNote(microGps ? "micro.locFound" : "");
+      return;
+    }
+    if (!window.fetch) {
+      microSearchSeq++;
+      microTextSearch(q);
+      return;
+    }
+    var seq = ++microSearchSeq;
+    setMicroNote("micro.searching");
+    var url = MICRO_GEOCODE_URL + "?format=json&limit=1&countrycodes=us" +
+      "&viewbox=-90.4,40.1,-89.1,39.2&q=" + encodeURIComponent(q);
+    fetch(url, { headers: { Accept: "application/json" } }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (rows) {
+      if (seq !== microSearchSeq || !microDialogEls || !microDialogEls.dialog.open) return;
+      if (rows && rows.length) {
+        var lat = parseFloat(rows[0].lat);
+        var lng = parseFloat(rows[0].lon);
+        if (isFinite(lat) && isFinite(lng)) {
+          microAddress = { lat: lat, lng: lng, kind: "address", label: q };
+          microFilter = "";
+          microQuery = "";
+          applyMicroOrigin(true);
+          setMicroNote("micro.sortedAddress", { q: q });
+          return;
+        }
+      }
+      microTextSearch(q);
+    }).catch(function () {
+      if (seq !== microSearchSeq || !microDialogEls || !microDialogEls.dialog.open) return;
+      setMicroNote("micro.searchFail");
+    });
   }
 
   function initMicroMap(canvas) {
@@ -1363,6 +1527,7 @@
     fillMicroDialogHead();
     setMicroNote("");
     microDialogEls.frame.innerHTML = "";
+    if (microDialogEls.input) microDialogEls.input.value = "";
     if (!micro || !micro.items || !micro.items.length) {
       microDialogEls.list.innerHTML = "";
       var msg = el("div", "map-fallback");
@@ -1415,7 +1580,10 @@
       title: document.getElementById("micro-map-title"),
       sub: document.getElementById("micro-map-sub"),
       note: document.getElementById("micro-map-note"),
-      close: document.getElementById("micro-map-close")
+      close: document.getElementById("micro-map-close"),
+      form: document.getElementById("micro-search-form"),
+      input: document.getElementById("micro-search-input"),
+      searchBtn: document.getElementById("micro-search-btn")
     };
     if (microBtn) {
       microBtn.addEventListener("click", function () {
@@ -1428,6 +1596,17 @@
           return;
         }
         openMicroMap(null);
+      });
+    }
+    if (microDialogEls.form && microDialogEls.input) {
+      microDialogEls.form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        runMicroSearch(microDialogEls.input.value);
+      });
+      microDialogEls.input.addEventListener("input", function () {
+        if (microDialogEls.input.value.trim() === "" && (microAddress || microFilter)) {
+          runMicroSearch("");
+        }
       });
     }
     if (microDialogEls.dialog) {

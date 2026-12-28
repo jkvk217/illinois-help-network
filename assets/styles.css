@@ -2309,3 +2309,62 @@ html[data-theme="dark"] .micro-pin span { background: #2a6e4f; color: #fff; }
     border-top: 1px solid var(--line);
   }
 }
+.micro-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding: .65rem 1.15rem .7rem;
+  border-top: 1px solid var(--line);
+}
+.micro-search-field {
+  position: relative;
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.micro-search-field > svg {
+  position: absolute;
+  left: .85rem;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.micro-search-field input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: .92rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .6rem 1rem .6rem 2.5rem;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.micro-search-field input::placeholder { color: #93a097; }
+.micro-search-field input:focus-visible {
+  border-color: var(--green-2);
+  box-shadow: 0 0 0 3px rgba(47, 122, 86, .18);
+}
+.micro-search-btn { flex: none; min-height: 44px; }
+
+.micro-dist {
+  display: block;
+  margin-top: .1rem;
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--green);
+}
+html[data-theme="dark"] .micro-dist { color: #8fd9b0; }
+.micro-list-empty {
+  padding: .9rem .8rem;
+  font-size: .8rem;
+  color: var(--muted);
+}
