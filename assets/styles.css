@@ -2383,3 +2383,7 @@ html[data-theme="dark"] .micro-pin span { background: #2a6e4f; color: #fff; }
   .micro-dialog.has-geo .micro-map-frame { height: 30vh; min-height: 180px; }
   .micro-dialog.has-geo .micro-list { max-height: 20vh; }
 }
+
+/* home page location prompt */
+.home-geo { border-top: 1px solid var(--line); }
+.home-geo button[hidden] { display: none; }

@@ -1,0 +1,731 @@
+{
+  "source": "OpenStreetMap Nominatim",
+  "cities": [
+    {
+      "name": "Addison",
+      "slug": "addison",
+      "lat": 41.931696,
+      "lng": -87.988956
+    },
+    {
+      "name": "Algonquin",
+      "slug": "algonquin",
+      "lat": 42.16558,
+      "lng": -88.294249
+    },
+    {
+      "name": "Alton",
+      "slug": "alton",
+      "lat": 38.890858,
+      "lng": -90.184309
+    },
+    {
+      "name": "Arlington Heights",
+      "slug": "arlington-heights",
+      "lat": 42.081156,
+      "lng": -87.980216
+    },
+    {
+      "name": "Aurora",
+      "slug": "aurora",
+      "lat": 41.75717,
+      "lng": -88.314754
+    },
+    {
+      "name": "Bartlett",
+      "slug": "bartlett",
+      "lat": 41.990848,
+      "lng": -88.185003
+    },
+    {
+      "name": "Batavia",
+      "slug": "batavia",
+      "lat": 41.850028,
+      "lng": -88.312574
+    },
+    {
+      "name": "Belleville",
+      "slug": "belleville",
+      "lat": 38.513581,
+      "lng": -89.984163
+    },
+    {
+      "name": "Belvidere",
+      "slug": "belvidere",
+      "lat": 42.257999,
+      "lng": -88.841734
+    },
+    {
+      "name": "Berwyn",
+      "slug": "berwyn",
+      "lat": 41.850587,
+      "lng": -87.793668
+    },
+    {
+      "name": "Bloomingdale",
+      "slug": "bloomingdale",
+      "lat": 41.957529,
+      "lng": -88.080904
+    },
+    {
+      "name": "Bloomington",
+      "slug": "bloomington",
+      "lat": 40.479783,
+      "lng": -88.993915
+    },
+    {
+      "name": "Blue Island",
+      "slug": "blue-island",
+      "lat": 41.657301,
+      "lng": -87.679871
+    },
+    {
+      "name": "Bolingbrook",
+      "slug": "bolingbrook",
+      "lat": 41.70033,
+      "lng": -88.071771
+    },
+    {
+      "name": "Buffalo Grove",
+      "slug": "buffalo-grove",
+      "lat": 42.154421,
+      "lng": -87.958962
+    },
+    {
+      "name": "Burbank",
+      "slug": "burbank",
+      "lat": 41.741406,
+      "lng": -87.768608
+    },
+    {
+      "name": "Calumet City",
+      "slug": "calumet-city",
+      "lat": 41.616016,
+      "lng": -87.529584
+    },
+    {
+      "name": "Carbondale",
+      "slug": "carbondale",
+      "lat": 37.727469,
+      "lng": -89.216655
+    },
+    {
+      "name": "Carol Stream",
+      "slug": "carol-stream",
+      "lat": 41.912529,
+      "lng": -88.134793
+    },
+    {
+      "name": "Carpentersville",
+      "slug": "carpentersville",
+      "lat": 42.121136,
+      "lng": -88.257858
+    },
+    {
+      "name": "Champaign",
+      "slug": "champaign",
+      "lat": 40.116484,
+      "lng": -88.243093
+    },
+    {
+      "name": "Chicago",
+      "slug": "chicago",
+      "lat": 41.875562,
+      "lng": -87.624421
+    },
+    {
+      "name": "Chicago Heights",
+      "slug": "chicago-heights",
+      "lat": 41.506283,
+      "lng": -87.635708
+    },
+    {
+      "name": "Cicero",
+      "slug": "cicero",
+      "lat": 41.84554,
+      "lng": -87.75402
+    },
+    {
+      "name": "Collinsville",
+      "slug": "collinsville",
+      "lat": 38.670327,
+      "lng": -89.984548
+    },
+    {
+      "name": "Crest Hill",
+      "slug": "crest-hill",
+      "lat": 41.554753,
+      "lng": -88.098671
+    },
+    {
+      "name": "Crystal Lake",
+      "slug": "crystal-lake",
+      "lat": 42.241134,
+      "lng": -88.316197
+    },
+    {
+      "name": "Danville",
+      "slug": "danville",
+      "lat": 40.125222,
+      "lng": -87.630461
+    },
+    {
+      "name": "Darien",
+      "slug": "darien",
+      "lat": 41.750871,
+      "lng": -87.973959
+    },
+    {
+      "name": "Decatur",
+      "slug": "decatur",
+      "lat": 39.845416,
+      "lng": -88.952415
+    },
+    {
+      "name": "DeKalb",
+      "slug": "dekalb",
+      "lat": 41.929864,
+      "lng": -88.750192
+    },
+    {
+      "name": "Des Plaines",
+      "slug": "des-plaines",
+      "lat": 42.041582,
+      "lng": -87.887392
+    },
+    {
+      "name": "Dolton",
+      "slug": "dolton",
+      "lat": 41.638924,
+      "lng": -87.607268
+    },
+    {
+      "name": "Downers Grove",
+      "slug": "downers-grove",
+      "lat": 41.793682,
+      "lng": -88.010228
+    },
+    {
+      "name": "East Moline",
+      "slug": "east-moline",
+      "lat": 41.516038,
+      "lng": -90.44086
+    },
+    {
+      "name": "East Peoria",
+      "slug": "east-peoria",
+      "lat": 40.666149,
+      "lng": -89.580098
+    },
+    {
+      "name": "Edwardsville",
+      "slug": "edwardsville",
+      "lat": 38.811436,
+      "lng": -89.953157
+    },
+    {
+      "name": "Elgin",
+      "slug": "elgin",
+      "lat": 42.03726,
+      "lng": -88.281099
+    },
+    {
+      "name": "Elk Grove Village",
+      "slug": "elk-grove-village",
+      "lat": 42.003559,
+      "lng": -88.003771
+    },
+    {
+      "name": "Elmhurst",
+      "slug": "elmhurst",
+      "lat": 41.899474,
+      "lng": -87.940342
+    },
+    {
+      "name": "Elmwood Park",
+      "slug": "elmwood-park",
+      "lat": 41.920593,
+      "lng": -87.816017
+    },
+    {
+      "name": "Evanston",
+      "slug": "evanston",
+      "lat": 42.047004,
+      "lng": -87.684605
+    },
+    {
+      "name": "Frankfort",
+      "slug": "frankfort",
+      "lat": 41.497947,
+      "lng": -87.849595
+    },
+    {
+      "name": "Freeport",
+      "slug": "freeport",
+      "lat": 42.296686,
+      "lng": -89.621227
+    },
+    {
+      "name": "Galesburg",
+      "slug": "galesburg",
+      "lat": 40.947565,
+      "lng": -90.371217
+    },
+    {
+      "name": "Geneva",
+      "slug": "geneva",
+      "lat": 41.887528,
+      "lng": -88.305352
+    },
+    {
+      "name": "Glen Ellyn",
+      "slug": "glen-ellyn",
+      "lat": 41.877529,
+      "lng": -88.067012
+    },
+    {
+      "name": "Glendale Heights",
+      "slug": "glendale-heights",
+      "lat": 41.918953,
+      "lng": -88.076567
+    },
+    {
+      "name": "Glenview",
+      "slug": "glenview",
+      "lat": 42.070066,
+      "lng": -87.811404
+    },
+    {
+      "name": "Granite City",
+      "slug": "granite-city",
+      "lat": 38.701439,
+      "lng": -90.14872
+    },
+    {
+      "name": "Grayslake",
+      "slug": "grayslake",
+      "lat": 42.343352,
+      "lng": -88.041219
+    },
+    {
+      "name": "Gurnee",
+      "slug": "gurnee",
+      "lat": 42.3703,
+      "lng": -87.902019
+    },
+    {
+      "name": "Hanover Park",
+      "slug": "hanover-park",
+      "lat": 41.999472,
+      "lng": -88.145073
+    },
+    {
+      "name": "Highland Park",
+      "slug": "highland-park",
+      "lat": 42.183672,
+      "lng": -87.799324
+    },
+    {
+      "name": "Hoffman Estates",
+      "slug": "hoffman-estates",
+      "lat": 42.042726,
+      "lng": -88.079278
+    },
+    {
+      "name": "Homer Glen",
+      "slug": "homer-glen",
+      "lat": 41.600032,
+      "lng": -87.938111
+    },
+    {
+      "name": "Huntley",
+      "slug": "huntley",
+      "lat": 42.17225,
+      "lng": -88.42692
+    },
+    {
+      "name": "Joliet",
+      "slug": "joliet",
+      "lat": 41.52636,
+      "lng": -88.084021
+    },
+    {
+      "name": "Kankakee",
+      "slug": "kankakee",
+      "lat": 41.120033,
+      "lng": -87.861153
+    },
+    {
+      "name": "Lake in the Hills",
+      "slug": "lake-in-the-hills",
+      "lat": 42.181691,
+      "lng": -88.330362
+    },
+    {
+      "name": "Lansing",
+      "slug": "lansing",
+      "lat": 41.566224,
+      "lng": -87.538157
+    },
+    {
+      "name": "Libertyville",
+      "slug": "libertyville",
+      "lat": 42.283079,
+      "lng": -87.95313
+    },
+    {
+      "name": "Lisle",
+      "slug": "lisle",
+      "lat": 41.801159,
+      "lng": -88.074769
+    },
+    {
+      "name": "Lockport",
+      "slug": "lockport",
+      "lat": 41.589475,
+      "lng": -88.057837
+    },
+    {
+      "name": "Lombard",
+      "slug": "lombard",
+      "lat": 41.886469,
+      "lng": -88.020154
+    },
+    {
+      "name": "Loves Park",
+      "slug": "loves-park",
+      "lat": 42.320019,
+      "lng": -89.058162
+    },
+    {
+      "name": "Machesney Park",
+      "slug": "machesney-park",
+      "lat": 42.347241,
+      "lng": -89.038996
+    },
+    {
+      "name": "Maywood",
+      "slug": "maywood",
+      "lat": 41.878994,
+      "lng": -87.843641
+    },
+    {
+      "name": "McHenry",
+      "slug": "mchenry",
+      "lat": 42.343143,
+      "lng": -88.267488
+    },
+    {
+      "name": "Melrose Park",
+      "slug": "melrose-park",
+      "lat": 41.900299,
+      "lng": -87.856975
+    },
+    {
+      "name": "Moline",
+      "slug": "moline",
+      "lat": 41.506611,
+      "lng": -90.514999
+    },
+    {
+      "name": "Montgomery",
+      "slug": "montgomery",
+      "lat": 41.728961,
+      "lng": -88.342074
+    },
+    {
+      "name": "Morton Grove",
+      "slug": "morton-grove",
+      "lat": 42.040586,
+      "lng": -87.78257
+    },
+    {
+      "name": "Mount Prospect",
+      "slug": "mount-prospect",
+      "lat": 42.066417,
+      "lng": -87.937291
+    },
+    {
+      "name": "Mundelein",
+      "slug": "mundelein",
+      "lat": 42.263079,
+      "lng": -88.003965
+    },
+    {
+      "name": "Naperville",
+      "slug": "naperville",
+      "lat": 41.77287,
+      "lng": -88.147928
+    },
+    {
+      "name": "New Lenox",
+      "slug": "new-lenox",
+      "lat": 41.511976,
+      "lng": -87.96561
+    },
+    {
+      "name": "Niles",
+      "slug": "niles",
+      "lat": 42.028932,
+      "lng": -87.812235
+    },
+    {
+      "name": "Normal",
+      "slug": "normal",
+      "lat": 40.509296,
+      "lng": -88.984394
+    },
+    {
+      "name": "North Chicago",
+      "slug": "north-chicago",
+      "lat": 42.327724,
+      "lng": -87.839419
+    },
+    {
+      "name": "Northbrook",
+      "slug": "northbrook",
+      "lat": 42.128704,
+      "lng": -87.826509
+    },
+    {
+      "name": "O'Fallon",
+      "slug": "ofallon",
+      "lat": 38.592272,
+      "lng": -89.911212
+    },
+    {
+      "name": "Oak Forest",
+      "slug": "oak-forest",
+      "lat": 41.602812,
+      "lng": -87.743938
+    },
+    {
+      "name": "Oak Lawn",
+      "slug": "oak-lawn",
+      "lat": 41.710866,
+      "lng": -87.758108
+    },
+    {
+      "name": "Oak Park",
+      "slug": "oak-park",
+      "lat": 41.887814,
+      "lng": -87.788762
+    },
+    {
+      "name": "Orland Park",
+      "slug": "orland-park",
+      "lat": 41.630663,
+      "lng": -87.853629
+    },
+    {
+      "name": "Oswego",
+      "slug": "oswego",
+      "lat": 41.683478,
+      "lng": -88.352571
+    },
+    {
+      "name": "Palatine",
+      "slug": "palatine",
+      "lat": 42.11055,
+      "lng": -88.04343
+    },
+    {
+      "name": "Park Forest",
+      "slug": "park-forest",
+      "lat": 41.482579,
+      "lng": -87.680234
+    },
+    {
+      "name": "Park Ridge",
+      "slug": "park-ridge",
+      "lat": 42.011233,
+      "lng": -87.840603
+    },
+    {
+      "name": "Pekin",
+      "slug": "pekin",
+      "lat": 40.568791,
+      "lng": -89.650162
+    },
+    {
+      "name": "Peoria",
+      "slug": "peoria",
+      "lat": 40.693861,
+      "lng": -89.589101
+    },
+    {
+      "name": "Plainfield",
+      "slug": "plainfield",
+      "lat": 41.608671,
+      "lng": -88.205434
+    },
+    {
+      "name": "Quincy",
+      "slug": "quincy",
+      "lat": 39.935602,
+      "lng": -91.409873
+    },
+    {
+      "name": "Rock Island",
+      "slug": "rock-island",
+      "lat": 41.511132,
+      "lng": -90.574562
+    },
+    {
+      "name": "Rockford",
+      "slug": "rockford",
+      "lat": 42.271394,
+      "lng": -89.093966
+    },
+    {
+      "name": "Rolling Meadows",
+      "slug": "rolling-meadows",
+      "lat": 42.084194,
+      "lng": -88.013127
+    },
+    {
+      "name": "Romeoville",
+      "slug": "romeoville",
+      "lat": 41.647531,
+      "lng": -88.089506
+    },
+    {
+      "name": "Roselle",
+      "slug": "roselle",
+      "lat": 41.985258,
+      "lng": -88.079957
+    },
+    {
+      "name": "Round Lake Beach",
+      "slug": "round-lake-beach",
+      "lat": 42.371688,
+      "lng": -88.090081
+    },
+    {
+      "name": "Schaumburg",
+      "slug": "schaumburg",
+      "lat": 42.033361,
+      "lng": -88.083406
+    },
+    {
+      "name": "Skokie",
+      "slug": "skokie",
+      "lat": 42.026297,
+      "lng": -87.752107
+    },
+    {
+      "name": "South Elgin",
+      "slug": "south-elgin",
+      "lat": 41.994194,
+      "lng": -88.2923
+    },
+    {
+      "name": "South Holland",
+      "slug": "south-holland",
+      "lat": 41.600868,
+      "lng": -87.606989
+    },
+    {
+      "name": "Springfield",
+      "slug": "springfield",
+      "lat": 39.799017,
+      "lng": -89.643957
+    },
+    {
+      "name": "St. Charles",
+      "slug": "st-charles",
+      "lat": 41.913981,
+      "lng": -88.312818
+    },
+    {
+      "name": "Streamwood",
+      "slug": "streamwood",
+      "lat": 42.025583,
+      "lng": -88.178409
+    },
+    {
+      "name": "Tinley Park",
+      "slug": "tinley-park",
+      "lat": 41.573367,
+      "lng": -87.784494
+    },
+    {
+      "name": "Urbana",
+      "slug": "urbana",
+      "lat": 40.111717,
+      "lng": -88.207301
+    },
+    {
+      "name": "Vernon Hills",
+      "slug": "vernon-hills",
+      "lat": 42.237315,
+      "lng": -87.964949
+    },
+    {
+      "name": "Villa Park",
+      "slug": "villa-park",
+      "lat": 41.889312,
+      "lng": -87.977837
+    },
+    {
+      "name": "Waukegan",
+      "slug": "waukegan",
+      "lat": 42.360227,
+      "lng": -87.831816
+    },
+    {
+      "name": "West Chicago",
+      "slug": "west-chicago",
+      "lat": 41.884751,
+      "lng": -88.203961
+    },
+    {
+      "name": "Westmont",
+      "slug": "westmont",
+      "lat": 41.795052,
+      "lng": -87.975196
+    },
+    {
+      "name": "Wheaton",
+      "slug": "wheaton",
+      "lat": 41.864696,
+      "lng": -88.110171
+    },
+    {
+      "name": "Wheeling",
+      "slug": "wheeling",
+      "lat": 42.138889,
+      "lng": -87.931094
+    },
+    {
+      "name": "Wilmette",
+      "slug": "wilmette",
+      "lat": 42.076066,
+      "lng": -87.711556
+    },
+    {
+      "name": "Woodridge",
+      "slug": "woodridge",
+      "lat": 41.756334,
+      "lng": -88.045559
+    },
+    {
+      "name": "Woodstock",
+      "slug": "woodstock",
+      "lat": 42.314753,
+      "lng": -88.44743
+    },
+    {
+      "name": "Yorkville",
+      "slug": "yorkville",
+      "lat": 41.641141,
+      "lng": -88.447295
+    },
+    {
+      "name": "Zion",
+      "slug": "zion",
+      "lat": 42.450117,
+      "lng": -87.833775
+    }
+  ]
+}
