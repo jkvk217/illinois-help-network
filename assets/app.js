@@ -90,10 +90,6 @@
       "cal.event": "Event",
       "cal.alert": "Alert",
       "cal.notice": "Notice",
-      "stat.pantries": "pantries listed",
-      "stat.open": "open right now",
-      "stat.windows": "service windows this week",
-      "stat.days": "days a week covered",
       "chip.all": "Everything",
       "chip.open": "Open now",
       "chip.meal": "Hot meals",
@@ -114,7 +110,7 @@
       "search.placeholder": "Search a pantry, street or neighborhood…",
       "search.open": "Search pantries",
       "search.close": "Close search",
-      "city.label": "Choose your city in Illinois (cities with 20,000+ residents)",
+      "city.label": "Choose your city in Illinois <span class=\"city-label-note\">(cities with 20,000+ residents)</span>",
       "city.springfield": "Springfield — food pantries listed below",
       "city.hint": "Illinois Help Network lists food pantries in Springfield on this page. Pick another city to open its food pantry page.",
       "count.showing": "Showing {n} pantries",
@@ -149,6 +145,7 @@
       "footer.poster": "Print a poster",
       "footer.top": "Back to top",
       "card.next": "Next {when} · {time}",
+      "card.on": "{when} · {time}",
       "card.nextAt": "Next at {time}",
       "card.tomorrow": "tomorrow",
       "card.checked": "Hours checked {date}",
@@ -303,10 +300,6 @@
       "cal.event": "Evento",
       "cal.alert": "Alerta",
       "cal.notice": "Aviso",
-      "stat.pantries": "despensas en la lista",
-      "stat.open": "abiertas ahora",
-      "stat.windows": "horarios esta semana",
-      "stat.days": "días de la semana cubiertos",
       "chip.all": "Todo",
       "chip.open": "Abierto ahora",
       "chip.meal": "Comidas calientes",
@@ -327,7 +320,7 @@
       "search.placeholder": "Busca una despensa, calle o colonia…",
       "search.open": "Buscar despensas",
       "search.close": "Cerrar búsqueda",
-      "city.label": "Elige tu ciudad en Illinois (ciudades con 20,000+ residentes)",
+      "city.label": "Elige tu ciudad en Illinois <span class=\"city-label-note\">(ciudades con 20,000+ residentes)</span>",
       "city.springfield": "Springfield — despensas de comida abajo",
       "city.hint": "Illinois Help Network incluye despensas de comida en Springfield en esta página. Elige otra ciudad para abrir su página de despensas.",
       "count.showing": "Mostrando {n} despensas",
@@ -362,6 +355,7 @@
       "footer.poster": "Imprimir un cartel",
       "footer.top": "Volver arriba",
       "card.next": "Próximo {when} · {time}",
+      "card.on": "{when} · {time}",
       "card.nextAt": "Próximo a las {time}",
       "card.tomorrow": "mañana",
       "card.checked": "Horarios verificados el {date}",
@@ -617,11 +611,9 @@
     return false;
   }
 
-  function weekdayMatches(service, wd) {
-    if (service.daily) return true;
-    if (service.weekly) return service.weekly.indexOf(wd) !== -1;
-    if (service.monthly) return service.monthly.weekday === wd;
-    return false;
+  /** Next date on or after `from` that falls on weekday `wd` (0 = Sunday). */
+  function nextDateForWeekday(from, wd) {
+    return addDays(from, (wd - from.getUTCDay() + 7) % 7);
   }
 
   function rangeLabel(days) {
@@ -748,7 +740,10 @@
     }
     return {
       type: "later",
-      text: tf("status.day", { day: shortDay(next.date.getUTCDay(), false), time: fmtTime(next.service.start) }),
+      text: tf("status.day", {
+        day: next.offset <= 7 ? shortDay(next.date.getUTCDay(), false) : dateLabel(next.date),
+        time: fmtTime(next.service.start)
+      }),
       sort: 1000 + next.offset * 1440 + next.startMin
     };
   }
@@ -764,9 +759,10 @@
     return q.toLowerCase().split(/\s+/).every(function (word) { return hay.indexOf(word) !== -1; });
   }
 
-  function matchesDay(pantry, day) {
+  function matchesDay(pantry, day, date) {
     if (day === "all") return true;
-    return pantry.services.some(function (s) { return weekdayMatches(s, day); });
+    var target = nextDateForWeekday(date, day);
+    return pantry.services.some(function (s) { return occursOn(s, target); });
   }
 
   function matchesChip(pantry, chip, now) {
@@ -784,7 +780,7 @@
 
   function visiblePantries(now) {
     return data.pantries.filter(function (p) {
-      return matchesQuery(p, state.q) && matchesDay(p, state.day) && matchesChip(p, state.chip, now);
+      return matchesQuery(p, state.q) && matchesDay(p, state.day, now.date) && matchesChip(p, state.chip, now);
     });
   }
 
@@ -1643,19 +1639,20 @@
       geoAllow: document.getElementById("micro-geo-allow"),
       geoDismiss: document.getElementById("micro-geo-dismiss")
     };
-    if (microBtn) {
-      microBtn.addEventListener("click", function () {
+    [microBtn, document.getElementById("micro-tool-btn")].forEach(function (btn) {
+      if (!btn) return;
+      btn.addEventListener("click", function () {
         if (!micro) {
-          microBtn.disabled = true;
+          btn.disabled = true;
           loadMicro().then(function () {
-            microBtn.disabled = false;
+            btn.disabled = false;
             openMicroMap(null);
           });
           return;
         }
         openMicroMap(null);
       });
-    }
+    });
     if (microDialogEls.form && microDialogEls.input) {
       microDialogEls.form.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -2332,7 +2329,9 @@
         ? t("today") + " · " + fmtTime(soonest.next.service.start)
         : soonest.next.offset === 1
           ? t("tomorrow") + " · " + fmtTime(soonest.next.service.start)
-          : dayName(soonest.next.date.getUTCDay(), false) + " · " + fmtTime(soonest.next.service.start);
+          : (soonest.next.offset <= 7
+            ? dayName(soonest.next.date.getUTCDay(), false)
+            : dateLabel(soonest.next.date)) + " · " + fmtTime(soonest.next.service.start);
       li.innerHTML = tf("live.next", {
         name: "<strong>" + escapeHtml(soonest.pantry.name) + "</strong>",
         when: escapeHtml(when)
@@ -2349,35 +2348,6 @@
       timeZone: TZ, weekday: "short", month: "short", day: "numeric"
     }).format(new Date());
     clock.textContent = d + " · " + fmtMinutes(now.minutes) + " " + t("clock.suffix");
-  }
-
-  /* ---------------- render: stats ---------------- */
-
-  function renderStats(now) {
-    var week = 0;
-    for (var i = 0; i < 7; i++) {
-      var day = addDays(now.date, i);
-      data.pantries.forEach(function (p) {
-        if (closureOn(p, day)) return;
-        p.services.forEach(function (s) { if (occursOn(s, day)) week++; });
-      });
-    }
-    var openCount = data.pantries.filter(function (p) { return currentlyOpen(p, now).length > 0; }).length;
-
-    var boxes = [
-      { n: data.pantries.length, key: "stat.pantries" },
-      { n: openCount, key: "stat.open" },
-      { n: week, key: "stat.windows" },
-      { n: "7", key: "stat.days" }
-    ];
-    var host = document.getElementById("stats");
-    host.innerHTML = "";
-    boxes.forEach(function (b) {
-      var d = el("div", "stat");
-      d.appendChild(el("b", null, String(b.n)));
-      d.appendChild(el("span", null, t(b.key)));
-      host.appendChild(d);
-    });
   }
 
   /* ---------------- render: day strip ---------------- */
@@ -2398,8 +2368,9 @@
 
     for (var wd = 0; wd < 7; wd++) {
       (function (wd) {
+        var dayDate = nextDateForWeekday(now.date, wd);
         var count = data.pantries.filter(function (p) {
-          return p.services.some(function (s) { return weekdayMatches(s, wd); });
+          return p.services.some(function (s) { return occursOn(s, dayDate); });
         }).length;
         var b = document.createElement("button");
         b.type = "button";
@@ -2464,8 +2435,17 @@
   }
 
   function buildCard(pantry, status, now, dist) {
-    var card = el("article", "card" + (status.type === "open" ? " is-open" : ""));
+    var card = el("article", "card" + (status.type === "open" ? " is-open" : "") +
+      (pantry.watermark ? " has-watermark" : ""));
     card.setAttribute("data-pantry", pantry.id);
+
+    if (pantry.watermark) {
+      var mark = document.createElement("img");
+      mark.className = "card-watermark";
+      mark.src = pantry.watermark;
+      mark.alt = "";
+      card.appendChild(mark);
+    }
 
     var head = el("div", "card-head");
     head.appendChild(el("h3", null, pantry.name));
@@ -2561,8 +2541,12 @@
       if (next.offset === 0) {
         foot.appendChild(el("span", "next-in", tf("card.nextAt", { time: fmtTime(next.service.start) })));
       } else {
-        var when = next.offset === 1 ? t("card.tomorrow") : dayName(next.date.getUTCDay(), false);
-        foot.appendChild(el("span", "next-in", tf("card.next", { when: when, time: fmtTime(next.service.start) })));
+        if (next.offset > 7) {
+          foot.appendChild(el("span", "next-in", tf("card.on", { when: dateLabel(next.date), time: fmtTime(next.service.start) })));
+        } else {
+          var when = next.offset === 1 ? t("card.tomorrow") : dayName(next.date.getUTCDay(), false);
+          foot.appendChild(el("span", "next-in", tf("card.next", { when: when, time: fmtTime(next.service.start) })));
+        }
       }
     }
     card.appendChild(foot);
@@ -2930,7 +2914,6 @@
     var now = chicagoNow();
     renderLive(now);
     renderClock(now);
-    renderStats(now);
     renderUpdates(now);
     renderDays(now);
     renderChips();
@@ -3116,6 +3099,7 @@
     saveCache(json);
 
     if (!wired) {
+      state.day = chicagoNow().date.getUTCDay();
       lang = readStoredLang();
       document.documentElement.lang = lang;
       setDayNames();

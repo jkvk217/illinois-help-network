@@ -308,7 +308,7 @@ def page(city, slug, counties, data_src, build):
     <div class="wrap">
       <div class="city-bar">
         <label class="city-field" for="city-select">
-          <span id="city-label" data-i18n="city.label">Choose your city in Illinois (cities with 20,000+ residents)</span>
+          <span id="city-label" data-i18n="city.label" data-i18n-html>Choose your city in Illinois <span class="city-label-note">(cities with 20,000+ residents)</span></span>
           <select id="city-select" data-city="{c}">
             <option value="{c}" selected>{current}</option>
           </select>

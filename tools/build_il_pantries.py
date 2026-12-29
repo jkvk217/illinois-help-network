@@ -5,7 +5,7 @@ Reads the 211 Illinois directory in data/il_pantries.json and writes:
     es/pantries/<city>.html     Spanish page
 
 Each page uses the same layout as the Springfield food page: hero, green help
-bar, city picker, stats row, search, service-type chips and pantry cards, with
+bar, city picker, search, service-type chips and pantry cards, with
 the city name in place of Springfield. The city drop-down on the food page opens
 these pages. Run this after changing data/il_pantries.json, then tools/build.py:
 
@@ -92,13 +92,9 @@ LANG = {
         "clock_static": "Central time",
         "contact_ask": "Know of additional resources?",
         "contact_link": "Contact us",
-        "city_label": "Choose your city in Illinois (cities with 20,000+ residents)",
+        "city_label": "Choose your city in Illinois <span class=\"city-label-note\">(cities with 20,000+ residents)</span>",
         "city_current": "{city} — food pantries listed below",
         "city_hint": "Illinois Help Network lists food pantries in {city} on this page. Pick another city to open its food pantry page.",
-        "stat_pantries": "Pantries listed",
-        "stat_types": "Service types",
-        "stat_phone": "With phone",
-        "stat_hours": "With hours listed",
         "filter_aria": "Filter the listings",
         "search_label": "Search pantries",
         "search_placeholder": "Search a pantry, street or neighborhood…",
@@ -157,13 +153,9 @@ LANG = {
         "clock_static": "hora del centro",
         "contact_ask": "¿Conoces otros recursos?",
         "contact_link": "Contáctanos",
-        "city_label": "Elige tu ciudad en Illinois (ciudades con 20,000+ residentes)",
+        "city_label": "Elige tu ciudad en Illinois <span class=\"city-label-note\">(ciudades con 20,000+ residentes)</span>",
         "city_current": "{city} — despensas de comida abajo",
         "city_hint": "Illinois Help Network incluye despensas de comida en {city} en esta página. Elige otra ciudad para abrir su página de despensas.",
-        "stat_pantries": "Despensas listadas",
-        "stat_types": "Tipos de servicio",
-        "stat_phone": "Con teléfono",
-        "stat_hours": "Con horario",
         "filter_aria": "Filtrar las entradas",
         "search_label": "Buscar despensas",
         "search_placeholder": "Busca una despensa, calle o colonia…",
@@ -384,8 +376,6 @@ def page(m, dataset, lang):
 
     types = []
     type_counts = {}
-    with_phone = 0
-    with_hours = 0
     for r in records:
         st = text_of(r.get("service_type")).lower()
         if st:
@@ -393,21 +383,6 @@ def page(m, dataset, lang):
                 types.append(st)
                 type_counts[st] = 0
             type_counts[st] += 1
-        if text_of(r.get("phone")):
-            with_phone += 1
-        if text_of(r.get("hours")):
-            with_hours += 1
-
-    stats = [
-        (n, t["stat_pantries"]),
-        (len(types), t["stat_types"]),
-        (with_phone, t["stat_phone"]),
-        (with_hours, t["stat_hours"]),
-    ]
-    stats_html = "\n".join(
-        '        <div class="stat"><b>%s</b><span>%s</span></div>' % (num, esc(label))
-        for num, label in stats
-    )
 
     ordered_types = sorted(types, key=lambda s: (-type_counts[s], service_label(s, "en")))
     chips = ['<button type="button" class="chip is-active" data-type="" aria-pressed="true">%s</button>'
@@ -589,10 +564,6 @@ def page(m, dataset, lang):
 
   <main id="main" data-city="{city_attr}" data-lang="{lang}">
     <div class="wrap">
-      <div class="stats" id="stats">
-{stats_html}
-      </div>
-
 {listings_html}
 
       <section class="il-city-note">
@@ -677,10 +648,9 @@ def page(m, dataset, lang):
         contact_ask=esc(t["contact_ask"]),
         contact_link=esc(t["contact_link"]),
         live_note=t["live_note"].format(city=city),
-        city_label=esc(t["city_label"]),
+        city_label=t["city_label"],
         city_current=esc(t["city_current"].format(city=city)),
         city_hint=esc(t["city_hint"].format(city=city)),
-        stats_html=stats_html,
         listings_html=listings_html,
         about_title=esc(t["about_title"]),
         about_w=about_w,

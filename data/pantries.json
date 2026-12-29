@@ -576,10 +576,11 @@
     {
       "id": "food-not-bombs",
       "name": "Food Not Bombs",
-      "address": "321 S 7th St, Springfield, IL 62701",
-      "lat": 39.799151,
-      "lng": -89.646581,
-      "geocoded": "321 S 7TH ST, SPRINGFIELD, IL, 62701",
+      "watermark": "assets/food-not-bombs-logo.webp",
+      "address": "714 E Capitol Ave, Springfield, IL 62701",
+      "lat": 39.798222,
+      "lng": -89.646271,
+      "geocoded": "714 E CAPITOL AVE, SPRINGFIELD, IL, 62701",
       "offers": [
         "meal",
         "pantry"
@@ -587,7 +588,6 @@
       "access": [],
       "extras": [],
       "notes": [
-        "Served at First Presbyterian Church.",
         "Second Saturday: meal and produce at 4pm.",
         "Fourth Saturday: produce at 4pm."
       ],
@@ -616,7 +616,6 @@
         }
       ],
       "notesEs": [
-        "Se sirve en la Primera Iglesia Presbiteriana.",
         "Segundo sábado: comida y productos frescos a las 4 p. m.",
         "Cuarto sábado: productos frescos a las 4 p. m."
       ]

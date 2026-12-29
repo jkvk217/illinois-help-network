@@ -1,5 +1,5 @@
 /* Illinois Help Network — offline shell for the site */
-var VERSION = "217cares-v127";
+var VERSION = "217cares-v132";
 // The pages link the EmailJS scripts as ?v=<this number>, so a cached page asks
 // for a different URL after each release. BUILD keeps the shell list in step.
 var BUILD = VERSION.replace("217cares-v", "");
@@ -22,6 +22,7 @@ var SHELL = [
   "assets/resources.js",
   "resources.html",
   "assets/logo.png",
+  "assets/food-not-bombs-logo.webp",
   "assets/favicon-32.png",
   "assets/favicon-192.png",
   "assets/apple-touch-icon.png",

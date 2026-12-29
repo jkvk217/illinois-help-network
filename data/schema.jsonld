@@ -469,7 +469,7 @@
         "name": "Food Not Bombs",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "321 S 7th St",
+          "streetAddress": "714 E Capitol Ave",
           "addressLocality": "Springfield",
           "addressRegion": "IL",
           "addressCountry": "US"
@@ -478,8 +478,8 @@
         "description": "Hot meals and groceries at Food Not Bombs — 2nd Saturday · 4pm.",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": 39.799151,
-          "longitude": -89.646581
+          "latitude": 39.798222,
+          "longitude": -89.646271
         }
       }
     },
